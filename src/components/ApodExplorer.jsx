@@ -145,7 +145,7 @@ function ApodCard({ item }) {
 }
 
 export default function ApodExplorer() {
-  const API_KEY = process.env.NEXT_PUBLIC_NASA_API_KEY;
+  const API_KEY = "lrChIUszLzDxwe63Sj8RFfeq694WQutuOXsSzym7";
   const BASE_URL = "https://api.nasa.gov/planetary/apod";
 
   const [mode, setMode] = useState("today");
