@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 export default function Home() {
   const API_KEY = process.env.NEXT_PUBLIC_NASA_API_KEY;
 
-  const [mode, setMode] = useState("today"); // today | date | count
+  const [mode, setMode] = useState("today");
   const [date, setDate] = useState("");
   const [count, setCount] = useState(1);
 
@@ -15,7 +15,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // 🔥 Construir URL dinámicamente
+  // 🔥 Construcción de URL
   useEffect(() => {
     let base = `https://api.nasa.gov/planetary/apod?api_key=${API_KEY}`;
 
@@ -30,7 +30,7 @@ export default function Home() {
     setUrl(base);
   }, [mode, date, count]);
 
-  // 🔥 Consultar API
+  // 🔥 Consulta API
   const handleFetch = async () => {
     try {
       setLoading(true);
@@ -39,7 +39,7 @@ export default function Home() {
       const res = await fetch(url);
       const result = await res.json();
 
-      if (!res.ok) throw new Error("Error al consultar API");
+      if (!res.ok) throw new Error("Error al consultar la API");
 
       setData(result);
     } catch (err) {
@@ -56,20 +56,18 @@ export default function Home() {
     setError(null);
   };
 
-  // 🔥 Render para uno o varios resultados
-  const renderResult = (item) => (
+  // 🔥 Render resultado
+  const renderItem = (item) => (
     <div key={item.date} style={{ marginTop: "20px" }}>
       <h2>{item.title}</h2>
       <p>{item.date}</p>
 
       {item.media_type === "image" ? (
-        <img src={item.url} alt={item.title} width="500" />
+        <img src={item.url} alt={item.title} width="600" />
       ) : (
-        <div>
-          <a href={item.url} target="_blank">
-            Abrir video en una nueva pestaña
-          </a>
-        </div>
+        <a href={item.url} target="_blank">
+          Abrir video en nueva pestaña
+        </a>
       )}
 
       <p>{item.explanation}</p>
@@ -80,9 +78,9 @@ export default function Home() {
     <div style={{ padding: "30px", maxWidth: "900px", margin: "auto" }}>
       <h1>Ejercicio React: NASA APOD</h1>
 
-      {/* 🔘 Radios */}
+      {/* 🔘 Radio Buttons */}
       <div>
-        <p>1) Modo de consulta (radio)</p>
+        <p>Modo de consulta:</p>
 
         <label>
           <input
@@ -90,7 +88,7 @@ export default function Home() {
             checked={mode === "today"}
             onChange={() => setMode("today")}
           />
-          Foto de hoy
+          Hoy
         </label>
 
         <label style={{ marginLeft: "10px" }}>
@@ -99,7 +97,7 @@ export default function Home() {
             checked={mode === "date"}
             onChange={() => setMode("date")}
           />
-          Fecha específica
+          Por fecha
         </label>
 
         <label style={{ marginLeft: "10px" }}>
@@ -108,14 +106,13 @@ export default function Home() {
             checked={mode === "count"}
             onChange={() => setMode("count")}
           />
-          Aleatorias (count)
+          Aleatorias
         </label>
       </div>
 
       {/* 📅 Fecha */}
       {mode === "date" && (
         <div style={{ marginTop: "10px" }}>
-          <p>2) Fecha</p>
           <input
             type="date"
             value={date}
@@ -127,7 +124,6 @@ export default function Home() {
       {/* 🔢 Count */}
       {mode === "count" && (
         <div style={{ marginTop: "10px" }}>
-          <p>2) Cantidad</p>
           <input
             type="number"
             min="1"
@@ -142,14 +138,9 @@ export default function Home() {
       <div style={{ marginTop: "20px" }}>
         <button onClick={handleFetch}>Consultar NASA APOD</button>
         <button onClick={handleClear} style={{ marginLeft: "10px" }}>
-          Limpiar resultado
+          Limpiar
         </button>
       </div>
-
-      {/* 🔗 URL */}
-      <p style={{ marginTop: "10px" }}>
-        URL actual: {url}
-      </p>
 
       {/* ⏳ Estados */}
       {loading && <p>Cargando...</p>}
@@ -158,8 +149,8 @@ export default function Home() {
       {/* 📊 Resultado */}
       {data &&
         (Array.isArray(data)
-          ? data.map((item) => renderResult(item))
-          : renderResult(data))}
+          ? data.map((item) => renderItem(item))
+          : renderItem(data))}
     </div>
   );
 }
